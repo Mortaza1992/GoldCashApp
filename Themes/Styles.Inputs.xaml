@@ -1,0 +1,318 @@
+﻿<!--
+    الملف ستايلات حقول الادخال
+    الدور مربع النص والقائمة المنسدلة وعناصرها
+    المميزات
+      حلقة تركيز ناعمة حول الحقل عند التفعيل
+      نص تلميحي يقرأ من الخاصية المرفقة
+      GoldCashApp.Helpers.clsInputBehaviors.Placeholder
+      حالة خطأ بلون احمر من الخاصية المرفقة
+      GoldCashApp.Helpers.clsInputBehaviors.HasError
+      قائمة منسدلة ببطاقة مستديرة وظل ناعم وانميشن فتح
+      القائمة المنسدلة نافذة مستقلة فيطبق عليها تكبير الواجهة وهامش الظل من موارد محرك الثيم
+      السهم يدور عند الفتح
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:h="clr-namespace:GoldCashApp.Helpers"
+                    xmlns:cc="clr-namespace:GoldCashApp.CustomControls">
+
+    <!-- =============================( مربع النص )============================= -->
+
+    <ControlTemplate x:Key="tplTextBox" TargetType="TextBox">
+        <Grid>
+            <Border x:Name="ring" Margin="-3" CornerRadius="13" BorderThickness="3"
+                    BorderBrush="{DynamicResource BrAccentRing}" Opacity="0" IsHitTestVisible="False"/>
+
+            <Border x:Name="bd" CornerRadius="10" SnapsToDevicePixels="True"
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}">
+                <Grid>
+                    <TextBlock x:Name="ph" IsHitTestVisible="False" Visibility="Collapsed"
+                               Margin="{TemplateBinding Padding}"
+                               FontSize="{TemplateBinding FontSize}"
+                               VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                               Foreground="{DynamicResource BrForegroundFaint}"
+                               Text="{Binding Path=(h:clsInputBehaviors.Placeholder), RelativeSource={RelativeSource TemplatedParent}}"/>
+                    <ScrollViewer x:Name="PART_ContentHost" Focusable="False"
+                                  Margin="{TemplateBinding Padding}"
+                                  VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                  HorizontalScrollBarVisibility="Hidden"
+                                  VerticalScrollBarVisibility="{TemplateBinding ScrollViewer.VerticalScrollBarVisibility}"/>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <ControlTemplate.Triggers>
+            <Trigger Property="Text" Value="">
+                <Setter TargetName="ph" Property="Visibility" Value="Visible"/>
+            </Trigger>
+
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="bd" Property="Background" Value="{DynamicResource BrInputHover}"/>
+                <Setter TargetName="bd" Property="BorderBrush" Value="{DynamicResource BrBorderStrong}"/>
+            </Trigger>
+
+            <Trigger Property="IsKeyboardFocused" Value="True">
+                <Setter TargetName="bd" Property="Background" Value="{DynamicResource BrInputFocus}"/>
+                <Setter TargetName="bd" Property="BorderBrush" Value="{DynamicResource BrAccentSolid}"/>
+                <Trigger.EnterActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="ring" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.18"/>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </Trigger.EnterActions>
+                <Trigger.ExitActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="ring" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.2"/>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </Trigger.ExitActions>
+            </Trigger>
+
+            <Trigger Property="IsReadOnly" Value="True">
+                <Setter TargetName="bd" Property="Background" Value="{DynamicResource BrToolbar}"/>
+            </Trigger>
+
+            <Trigger Property="h:clsInputBehaviors.HasError" Value="True">
+                <Setter TargetName="bd" Property="BorderBrush" Value="{DynamicResource BrDangerSolid}"/>
+                <Setter TargetName="ring" Property="BorderBrush" Value="{DynamicResource BrDangerSoft}"/>
+            </Trigger>
+
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Opacity" Value="0.55"/>
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <Style x:Key="sTextBox" TargetType="TextBox">
+        <Setter Property="OverridesDefaultStyle" Value="True"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="MinHeight" Value="42"/>
+        <Setter Property="Padding" Value="13,0"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource BrBorder}"/>
+        <Setter Property="Background" Value="{DynamicResource BrInput}"/>
+        <Setter Property="Foreground" Value="{DynamicResource BrForeground}"/>
+        <Setter Property="CaretBrush" Value="{DynamicResource BrAccentSolid}"/>
+        <Setter Property="SelectionBrush" Value="{DynamicResource BrAccentSolid}"/>
+        <Setter Property="SelectionOpacity" Value="0.3"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="AllowDrop" Value="False"/>
+        <Setter Property="SnapsToDevicePixels" Value="True"/>
+        <Setter Property="Template" Value="{StaticResource tplTextBox}"/>
+    </Style>
+
+    <!-- حقل متعدد الاسطر للملاحظات -->
+    <Style x:Key="sTextBoxMultiline" TargetType="TextBox" BasedOn="{StaticResource sTextBox}">
+        <Setter Property="AcceptsReturn" Value="True"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+        <Setter Property="MinHeight" Value="84"/>
+        <Setter Property="MaxHeight" Value="150"/>
+        <Setter Property="Padding" Value="13,10"/>
+        <Setter Property="VerticalContentAlignment" Value="Top"/>
+        <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto"/>
+    </Style>
+
+    <!-- =============================( عنصر القائمة المنسدلة )============================= -->
+
+    <Style x:Key="sComboBoxItem" TargetType="ComboBoxItem">
+        <Setter Property="OverridesDefaultStyle" Value="True"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Foreground" Value="{DynamicResource BrForeground}"/>
+        <Setter Property="FontSize" Value="13.5"/>
+        <Setter Property="Padding" Value="12,9"/>
+        <Setter Property="Margin" Value="0,1"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ComboBoxItem">
+                    <Border x:Name="bd" CornerRadius="8" Background="Transparent" Padding="{TemplateBinding Padding}"
+                            SnapsToDevicePixels="True">
+                        <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsHighlighted" Value="True">
+                            <Setter TargetName="bd" Property="Background" Value="{DynamicResource BrRowHover}"/>
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="bd" Property="Background" Value="{DynamicResource BrAccentSoft}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource BrAccentSolid}"/>
+                            <Setter Property="FontWeight" Value="SemiBold"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.45"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- =============================( القائمة المنسدلة )============================= -->
+
+    <ControlTemplate x:Key="tplComboToggle" TargetType="ToggleButton">
+        <Border Background="Transparent"/>
+    </ControlTemplate>
+
+    <ControlTemplate x:Key="tplComboBox" TargetType="ComboBox">
+        <Grid x:Name="root">
+            <Border x:Name="anchor" Margin="{DynamicResource ThemeAnchorMargin}" IsHitTestVisible="False"/>
+
+            <Border x:Name="ring" Margin="-3" CornerRadius="13" BorderThickness="3"
+                    BorderBrush="{DynamicResource BrAccentRing}" Opacity="0" IsHitTestVisible="False"/>
+
+            <Border x:Name="bd" CornerRadius="10" SnapsToDevicePixels="True"
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"/>
+
+            <TextBlock x:Name="ph" IsHitTestVisible="False" Visibility="Collapsed"
+                       Margin="14,0,38,0" HorizontalAlignment="Left" VerticalAlignment="Center"
+                       FontSize="{TemplateBinding FontSize}"
+                       Foreground="{DynamicResource BrForegroundFaint}"
+                       Text="{Binding Path=(h:clsInputBehaviors.Placeholder), RelativeSource={RelativeSource TemplatedParent}}"/>
+
+            <ContentPresenter x:Name="contentSite" IsHitTestVisible="False"
+                              Content="{TemplateBinding SelectionBoxItem}"
+                              ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                              ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}"
+                              Margin="14,0,38,0" HorizontalAlignment="Left" VerticalAlignment="Center"
+                              TextElement.Foreground="{TemplateBinding Foreground}"/>
+
+            <Path x:Name="arrow" IsHitTestVisible="False" HorizontalAlignment="Right" VerticalAlignment="Center"
+                  Margin="0,0,15,0" Data="M 0,0 L 4.5,4.5 L 9,0" Stroke="{DynamicResource BrForegroundSoft}"
+                  StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                  RenderTransformOrigin="0.5,0.5">
+                <Path.RenderTransform>
+                    <RotateTransform x:Name="arrowRotate" Angle="0"/>
+                </Path.RenderTransform>
+            </Path>
+
+            <ToggleButton x:Name="toggle" Focusable="False" ClickMode="Press"
+                          Template="{StaticResource tplComboToggle}"
+                          IsChecked="{Binding Path=IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"/>
+
+            <Popup x:Name="PART_Popup" AllowsTransparency="True" Focusable="False" Placement="Bottom"
+                   PlacementTarget="{Binding ElementName=anchor}" PopupAnimation="None"
+                   IsOpen="{TemplateBinding IsDropDownOpen}">
+                <!-- غلاف خارجي يطبق تكبير الواجهة على النافذة المنبثقة المستقلة مع هامشها -->
+                <Grid x:Name="ddScaleHost">
+                    <Grid.LayoutTransform>
+                        <ScaleTransform ScaleX="{DynamicResource ThemeScale}" ScaleY="{DynamicResource ThemeScale}"/>
+                    </Grid.LayoutTransform>
+                    <Grid x:Name="ddHost" Margin="{DynamicResource ThemeMarginPopup}" RenderTransformOrigin="0.5,0">
+                        <Grid.RenderTransform>
+                            <TransformGroup>
+                                <ScaleTransform x:Name="ddScale" ScaleX="1" ScaleY="1"/>
+                                <TranslateTransform x:Name="ddMove" Y="0"/>
+                            </TransformGroup>
+                        </Grid.RenderTransform>
+                        <Grid MinWidth="{Binding Path=ActualWidth, ElementName=root}"
+                              MaxHeight="{TemplateBinding MaxDropDownHeight}">
+                            <cc:ccElevation Kind="Popup" CornerRadius="12"/>
+                            <Border x:Name="ddBorder" CornerRadius="12" Padding="4"
+                                    Background="{DynamicResource BrCardSolid}"
+                                    BorderBrush="{DynamicResource BrBorder}" BorderThickness="1">
+                                <ScrollViewer SnapsToDevicePixels="True" CanContentScroll="True">
+                                    <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained"/>
+                                </ScrollViewer>
+                            </Border>
+                        </Grid>
+                    </Grid>
+                </Grid>
+            </Popup>
+        </Grid>
+
+        <ControlTemplate.Triggers>
+            <Trigger Property="SelectedIndex" Value="-1">
+                <Setter TargetName="ph" Property="Visibility" Value="Visible"/>
+            </Trigger>
+
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="bd" Property="Background" Value="{DynamicResource BrInputHover}"/>
+                <Setter TargetName="bd" Property="BorderBrush" Value="{DynamicResource BrBorderStrong}"/>
+            </Trigger>
+
+            <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                <Setter TargetName="bd" Property="Background" Value="{DynamicResource BrInputFocus}"/>
+                <Setter TargetName="bd" Property="BorderBrush" Value="{DynamicResource BrAccentSolid}"/>
+                <Trigger.EnterActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="ring" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.18"/>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </Trigger.EnterActions>
+                <Trigger.ExitActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="ring" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.2"/>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </Trigger.ExitActions>
+            </Trigger>
+
+            <Trigger Property="IsDropDownOpen" Value="True">
+                <Setter TargetName="arrow" Property="Stroke" Value="{DynamicResource BrAccentSolid}"/>
+                <Trigger.EnterActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="arrowRotate" Storyboard.TargetProperty="Angle" To="180" Duration="0:0:0.22">
+                                <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction>
+                            </DoubleAnimation>
+                            <DoubleAnimation Storyboard.TargetName="ddHost" Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.18"/>
+                            <DoubleAnimation Storyboard.TargetName="ddMove" Storyboard.TargetProperty="Y" From="-10" To="0" Duration="0:0:0.26">
+                                <DoubleAnimation.EasingFunction><QuinticEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction>
+                            </DoubleAnimation>
+                            <DoubleAnimation Storyboard.TargetName="ddScale" Storyboard.TargetProperty="ScaleY" From="0.94" To="1" Duration="0:0:0.26">
+                                <DoubleAnimation.EasingFunction><QuinticEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction>
+                            </DoubleAnimation>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </Trigger.EnterActions>
+                <Trigger.ExitActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="arrowRotate" Storyboard.TargetProperty="Angle" To="0" Duration="0:0:0.2">
+                                <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction>
+                            </DoubleAnimation>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </Trigger.ExitActions>
+            </Trigger>
+
+            <Trigger Property="h:clsInputBehaviors.HasError" Value="True">
+                <Setter TargetName="bd" Property="BorderBrush" Value="{DynamicResource BrDangerSolid}"/>
+                <Setter TargetName="ring" Property="BorderBrush" Value="{DynamicResource BrDangerSoft}"/>
+            </Trigger>
+
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter TargetName="root" Property="Opacity" Value="0.55"/>
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <Style x:Key="sComboBox" TargetType="ComboBox">
+        <Setter Property="OverridesDefaultStyle" Value="True"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="MinHeight" Value="42"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource BrBorder}"/>
+        <Setter Property="Background" Value="{DynamicResource BrInput}"/>
+        <Setter Property="Foreground" Value="{DynamicResource BrForeground}"/>
+        <Setter Property="MaxDropDownHeight" Value="280"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="SnapsToDevicePixels" Value="True"/>
+        <Setter Property="ItemContainerStyle" Value="{StaticResource sComboBoxItem}"/>
+        <Setter Property="ScrollViewer.CanContentScroll" Value="True"/>
+        <Setter Property="Template" Value="{StaticResource tplComboBox}"/>
+    </Style>
+
+</ResourceDictionary>

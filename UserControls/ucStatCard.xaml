@@ -1,0 +1,38 @@
+﻿<UserControl x:Class="GoldCashApp.UserControls.ucStatCard"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FlowDirection="RightToLeft"
+             FontFamily="{StaticResource FontMain}"
+             Focusable="False">
+    <ContentControl Style="{StaticResource sCardInteractive}" Padding="22,20">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border x:Name="tileIcon" Style="{StaticResource sIconTile}" VerticalAlignment="Top"
+                    Width="52" Height="52" CornerRadius="15">
+                <TextBlock x:Name="txtSymbol" Style="{StaticResource sIconText}"
+                           FontFamily="{StaticResource FontNumbers}" FontSize="22" FontWeight="Bold"
+                           Foreground="White"/>
+            </Border>
+
+            <StackPanel Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center">
+                <!-- كل النصوص تلتف على اكثر من سطر ولا تقطع ابدا -->
+                <TextBlock x:Name="txtCaption" Style="{StaticResource sTextSoft}"
+                           FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Left" Margin="0,6,0,0">
+                    <TextBlock x:Name="txtValue" Style="{StaticResource sBigNumber}" FontSize="32"/>
+                </Viewbox>
+                <Viewbox x:Name="vbValue2" StretchDirection="DownOnly" HorizontalAlignment="Left"
+                         Margin="0,2,0,0" Visibility="Collapsed">
+                    <TextBlock x:Name="txtValue2" Style="{StaticResource sBigNumber}" FontSize="22"
+                               Foreground="{DynamicResource BrForegroundSoft}"/>
+                </Viewbox>
+                <TextBlock x:Name="txtDetail" Style="{StaticResource sTextCaption}" FontSize="12.5"
+                           TextWrapping="Wrap" LineHeight="19" Margin="0,8,0,0"/>
+            </StackPanel>
+        </Grid>
+    </ContentControl>
+</UserControl>

@@ -1,0 +1,19 @@
+﻿<Application x:Class="GoldCashApp.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             ShutdownMode="OnMainWindowClose">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Themes/Colors.Light.xaml"/>
+                <ResourceDictionary Source="Themes/Styles.Base.xaml"/>
+                <ResourceDictionary Source="Themes/Styles.Buttons.xaml"/>
+                <ResourceDictionary Source="Themes/Styles.Inputs.xaml"/>
+                <ResourceDictionary Source="Themes/Styles.Cards.xaml"/>
+                <ResourceDictionary Source="Themes/Styles.Controls.xaml"/>
+                <ResourceDictionary Source="Themes/Styles.DataGrid.xaml"/>
+                <ResourceDictionary Source="Themes/Animations.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

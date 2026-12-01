@@ -1,0 +1,183 @@
+﻿<!--
+    الملف ستايلات الجداول
+    الدور جدول نظيف بدون خطوط شبكة ثقيلة
+    المميزات
+      رأس جدول بتدرج هادئ ونص صغير بخط ثقيل
+      صفوف عالية بفاصل رفيع بين الصف والاخر
+      لون التمرير والتحديد يتغير مباشرة بدون حركات لتخفيف الثقل
+      شريط جانبي ملون عند تحديد الصف
+      الصفوف المرئية فقط تبنى وتعاد تدويرها اثناء التمرير
+      خلايا بدون اطار التركيز المزعج
+    ملاحظة القالب الاساسي للجدول لم يتغير لضمان بقاء كل وظائف الجدول سليمة
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:h="clr-namespace:GoldCashApp.Helpers">
+
+    <!-- =============================( رأس العمود )============================= -->
+
+    <Style x:Key="sDataGridColumnHeader" TargetType="DataGridColumnHeader">
+        <Setter Property="OverridesDefaultStyle" Value="True"/>
+        <Setter Property="Foreground" Value="{DynamicResource BrForegroundSoft}"/>
+        <Setter Property="FontSize" Value="12.5"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Padding" Value="14,0"/>
+        <Setter Property="Height" Value="46"/>
+        <Setter Property="HorizontalContentAlignment" Value="Left"/>
+        <Setter Property="SnapsToDevicePixels" Value="True"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="DataGridColumnHeader">
+                    <Border x:Name="bd" Background="{DynamicResource BrHeaderRow}"
+                            BorderBrush="{DynamicResource BrBorder}" BorderThickness="0,0,0,1">
+                        <Grid Margin="{TemplateBinding Padding}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <ContentPresenter VerticalAlignment="Center"
+                                              HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                              RecognizesAccessKey="True"/>
+                            <Path x:Name="sortArrow" Grid.Column="1" Visibility="Collapsed"
+                                  Margin="8,0,0,0" VerticalAlignment="Center"
+                                  Data="M 0,5 L 4,1 L 8,5" Stroke="{DynamicResource BrAccentSolid}"
+                                  StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                  StrokeLineJoin="Round" RenderTransformOrigin="0.5,0.5"/>
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="SortDirection" Value="Ascending">
+                            <Setter TargetName="sortArrow" Property="Visibility" Value="Visible"/>
+                        </Trigger>
+                        <Trigger Property="SortDirection" Value="Descending">
+                            <Setter TargetName="sortArrow" Property="Visibility" Value="Visible"/>
+                            <Setter TargetName="sortArrow" Property="RenderTransform">
+                                <Setter.Value>
+                                    <RotateTransform Angle="180"/>
+                                </Setter.Value>
+                            </Setter>
+                        </Trigger>
+                        <Trigger Property="CanUserSort" Value="True">
+                            <Setter Property="Cursor" Value="Hand"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- =============================( الخلية )============================= -->
+
+    <Style x:Key="sDataGridCell" TargetType="DataGridCell">
+        <Setter Property="OverridesDefaultStyle" Value="True"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Foreground" Value="{DynamicResource BrForeground}"/>
+        <Setter Property="Padding" Value="14,0"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="SnapsToDevicePixels" Value="True"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="DataGridCell">
+                    <Border Background="Transparent" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
+                        <ContentPresenter VerticalAlignment="Center"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- =============================( الصف )============================= -->
+
+    <Style x:Key="sDataGridRow" TargetType="DataGridRow">
+        <Setter Property="OverridesDefaultStyle" Value="True"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Foreground" Value="{DynamicResource BrForeground}"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="SnapsToDevicePixels" Value="True"/>
+        <Setter Property="ValidationErrorTemplate" Value="{x:Null}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="DataGridRow">
+                    <Border x:Name="rowBorder" Background="{TemplateBinding Background}"
+                            BorderBrush="{DynamicResource BrDivider}" BorderThickness="0,0,0,1"
+                            SnapsToDevicePixels="True">
+                        <Grid>
+                            <!-- شريط التحديد يظهر فقط عند تحديد الصف -->
+                            <Border x:Name="selectedBar" Width="3" HorizontalAlignment="Left"
+                                    Background="{DynamicResource BrAccent}" CornerRadius="0,3,3,0"
+                                    Visibility="Collapsed" IsHitTestVisible="False"/>
+                            <SelectiveScrollingGrid>
+                                <SelectiveScrollingGrid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </SelectiveScrollingGrid.ColumnDefinitions>
+                                <SelectiveScrollingGrid.RowDefinitions>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="Auto"/>
+                                </SelectiveScrollingGrid.RowDefinitions>
+                                <DataGridCellsPresenter Grid.Column="1" ItemsPanel="{TemplateBinding ItemsPanel}"
+                                                        SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"/>
+                                <DataGridDetailsPresenter Grid.Column="1" Grid.Row="1"
+                                                          SelectiveScrollingGrid.SelectiveScrollingOrientation="Vertical"
+                                                          Visibility="{TemplateBinding DetailsVisibility}"/>
+                            </SelectiveScrollingGrid>
+                        </Grid>
+                    </Border>
+                    <!--
+                        التمرير والتحديد بمحفزات بسيطة تغير اللون مباشرة بدل حركات متحركة لكل صف
+                        لان الجدول فيه عشرات الصفوف وكل صف كان يحمل ثلاث طبقات وحركتين فيثقل التمرير
+                    -->
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="rowBorder" Property="Background" Value="{DynamicResource BrRowHover}"/>
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="rowBorder" Property="Background" Value="{DynamicResource BrRowSelected}"/>
+                            <Setter TargetName="selectedBar" Property="Visibility" Value="Visible"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="AlternationIndex" Value="1">
+                <Setter Property="Background" Value="{DynamicResource BrRowAlt}"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- =============================( الجدول )============================= -->
+
+    <Style x:Key="sDataGrid" TargetType="DataGrid">
+        <Setter Property="AutoGenerateColumns" Value="False"/>
+        <Setter Property="IsReadOnly" Value="True"/>
+        <Setter Property="CanUserAddRows" Value="False"/>
+        <Setter Property="CanUserDeleteRows" Value="False"/>
+        <Setter Property="CanUserResizeRows" Value="False"/>
+        <Setter Property="CanUserResizeColumns" Value="False"/>
+        <Setter Property="CanUserReorderColumns" Value="False"/>
+        <Setter Property="SelectionMode" Value="Single"/>
+        <Setter Property="SelectionUnit" Value="FullRow"/>
+        <Setter Property="HeadersVisibility" Value="Column"/>
+        <Setter Property="GridLinesVisibility" Value="None"/>
+        <Setter Property="RowHeight" Value="54"/>
+        <Setter Property="AlternationCount" Value="2"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Foreground" Value="{DynamicResource BrForeground}"/>
+        <Setter Property="FontSize" Value="13.5"/>
+        <Setter Property="HorizontalScrollBarVisibility" Value="Disabled"/>
+        <Setter Property="VerticalScrollBarVisibility" Value="Auto"/>
+        <Setter Property="EnableRowVirtualization" Value="True"/>
+        <Setter Property="VirtualizingPanel.IsVirtualizing" Value="True"/>
+        <Setter Property="VirtualizingPanel.VirtualizationMode" Value="Recycling"/>
+        <Setter Property="ScrollViewer.CanContentScroll" Value="True"/>
+        <Setter Property="UseLayoutRounding" Value="True"/>
+        <Setter Property="ColumnHeaderStyle" Value="{StaticResource sDataGridColumnHeader}"/>
+        <Setter Property="RowStyle" Value="{StaticResource sDataGridRow}"/>
+        <Setter Property="CellStyle" Value="{StaticResource sDataGridCell}"/>
+        <Setter Property="SnapsToDevicePixels" Value="True"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+    </Style>
+
+</ResourceDictionary>

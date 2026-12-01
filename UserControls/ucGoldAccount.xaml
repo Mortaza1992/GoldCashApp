@@ -1,0 +1,272 @@
+﻿<UserControl x:Class="GoldCashApp.UserControls.ucGoldAccount"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:h="clr-namespace:GoldCashApp.Helpers"
+             xmlns:uc="clr-namespace:GoldCashApp.UserControls"
+             FlowDirection="RightToLeft"
+             FontFamily="{StaticResource FontMain}"
+             Background="{DynamicResource BrBackground}"
+             Focusable="False"
+             PreviewKeyDown="Root_PreviewKeyDown">
+    <Grid Margin="40,30,40,36">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- =============================( رأس الصفحة )============================= -->
+
+        <Grid Grid.Row="0" Margin="0,0,0,24">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <Button Style="{StaticResource sButtonIcon}" ToolTip="رجوع" Margin="0,0,16,0"
+                    h:clsIcon.Glyph="&#xE72A;" Click="BtnBack_Click"/>
+
+            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                <TextBlock Text="حساب الذهب" Style="{StaticResource sPageTitle}"/>
+                <TextBlock x:Name="txtSubtitle" Style="{StaticResource sTextSoft}" Margin="0,4,0,0"/>
+            </StackPanel>
+
+            <Border x:Name="badgeCancelled" Grid.Column="2" Style="{StaticResource sBadgeDanger}" Margin="0,0,16,0"
+                    Visibility="Collapsed">
+                <TextBlock Text="حساب ملغي  للعرض فقط" FontSize="12.5" FontWeight="SemiBold"
+                           Foreground="{DynamicResource BrDangerSolid}"/>
+            </Border>
+
+            <StackPanel x:Name="pnlActions" Grid.Column="3" Orientation="Horizontal">
+                <Button x:Name="btnBuy" Content="شراء" Style="{StaticResource sButtonSuccess}"
+                        h:clsIcon.Glyph="&#xE710;" Margin="0,0,10,0" Click="BtnBuy_Click"/>
+                <Button x:Name="btnSell" Content="بيع" Style="{StaticResource sButtonDanger}"
+                        h:clsIcon.Glyph="&#xE738;" Margin="0,0,10,0" Click="BtnSell_Click"/>
+                <Button x:Name="btnToCash" Content="تحويل إلى نقدية" Style="{StaticResource sButtonPrimary}"
+                        h:clsIcon.Glyph="&#xE8AB;" Click="BtnToCash_Click"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- =============================( جدول المعاملات )============================= -->
+
+        <ContentControl Grid.Row="1" Style="{StaticResource sCard}" Padding="0" Margin="4,0,4,14">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <Grid Grid.Row="0" Margin="22,20,22,16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Grid>
+                        <TextBox x:Name="txtSearch" Style="{StaticResource sTextBox}" MaxLength="100"
+                                 Padding="46,0,14,0" h:clsInputBehaviors.Placeholder="ابحث في الملاحظات"
+                                 TextChanged="TxtSearch_TextChanged"/>
+                        <TextBlock Style="{StaticResource sIconText}" Text="&#xE721;" FontSize="15"
+                                   Foreground="{DynamicResource BrForegroundFaint}"
+                                   HorizontalAlignment="Left" Margin="17,0,0,0" IsHitTestVisible="False"/>
+                    </Grid>
+
+                    <ComboBox x:Name="cmbState" Grid.Column="1" Width="150" Margin="12,0,0,0"
+                              Style="{StaticResource sComboBox}" SelectedIndex="0"
+                              SelectionChanged="Filter_SelectionChanged">
+                        <ComboBoxItem Content="كل الحالات"/>
+                        <ComboBoxItem Content="فعال"/>
+                        <ComboBoxItem Content="ملغي"/>
+                    </ComboBox>
+
+                    <ComboBox x:Name="cmbOp" Grid.Column="2" Width="150" Margin="12,0,0,0"
+                              Style="{StaticResource sComboBox}" SelectedIndex="0"
+                              SelectionChanged="Filter_SelectionChanged">
+                        <ComboBoxItem Content="كل العمليات"/>
+                        <ComboBoxItem Content="شراء فقط"/>
+                        <ComboBoxItem Content="بيع فقط"/>
+                    </ComboBox>
+
+                    <ComboBox x:Name="cmbCarat" Grid.Column="3" Width="160" Margin="12,0,0,0"
+                              Style="{StaticResource sComboBox}" SelectionChanged="Filter_SelectionChanged"/>
+                </Grid>
+
+                <Grid Grid.Row="1" Margin="8,0,8,10">
+                    <DataGrid x:Name="dg" Style="{StaticResource sDataGrid}" MouseDoubleClick="Grid_MouseDoubleClick">
+                        <DataGrid.RowStyle>
+                            <Style TargetType="DataGridRow" BasedOn="{StaticResource sDataGridRow}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsCancelled}" Value="True">
+                                        <Setter Property="Opacity" Value="0.6"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </DataGrid.RowStyle>
+
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="التاريخ والوقت" Binding="{Binding DateTimeDisplay}" Width="150"
+                                                SortMemberPath="TransactionDate">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <!-- اتجاه الكتابة من اليسار لليمين داخل الخلية فيظهر النص سنة شهر يوم ساعة دقيقة
+                                             وتقرأه العين من اليمين دقائق ثم ساعات ثم يوم ثم شهر ثم سنة -->
+                                        <Setter Property="FlowDirection" Value="LeftToRight"/>
+                                        <Setter Property="TextAlignment" Value="Right"/>
+                                        <Setter Property="Foreground" Value="{DynamicResource BrForegroundSoft}"/>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+                            <DataGridTemplateColumn Header="العملية" Width="180" SortMemberPath="OperationType">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Border x:Name="bd" Style="{StaticResource sBadgeSuccess}">
+                                                <TextBlock x:Name="tx" Text="{Binding OperationDisplay}" FontSize="12"
+                                                           FontWeight="SemiBold" Foreground="{DynamicResource BrSuccessSolid}"/>
+                                            </Border>
+                                            <Border x:Name="bdTransfer" Style="{StaticResource sBadgeGold}" Margin="8,0,0,0"
+                                                    Visibility="Collapsed" ToolTip="ناتجة عن تحويل بين النقدية والذهب">
+                                                <TextBlock Text="تحويل" FontSize="12" FontWeight="SemiBold"
+                                                           Foreground="{DynamicResource BrGoldSolid}"/>
+                                            </Border>
+                                        </StackPanel>
+                                        <DataTemplate.Triggers>
+                                            <DataTrigger Binding="{Binding IsBuy}" Value="False">
+                                                <Setter TargetName="bd" Property="Background" Value="{DynamicResource BrDangerSoft}"/>
+                                                <Setter TargetName="tx" Property="Foreground" Value="{DynamicResource BrDangerSolid}"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding IsTransfer}" Value="True">
+                                                <Setter TargetName="bdTransfer" Property="Visibility" Value="Visible"/>
+                                            </DataTrigger>
+                                        </DataTemplate.Triggers>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                            <DataGridTextColumn Header="العيار" Binding="{Binding Carat}" Width="80" SortMemberPath="Carat"/>
+
+                            <!-- عمودان للوزن احدهما بالمثقال والاخر بالغرام وكلاهما نصي خفيف -->
+                            <DataGridTextColumn Header="الوزن (مثقال)" Binding="{Binding SignedMithqalDisplay}"
+                                                Width="140" SortMemberPath="Weight">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="FontWeight" Value="Bold"/>
+                                        <Setter Property="FontSize" Value="14.5"/>
+                                        <Setter Property="Foreground" Value="{DynamicResource BrSuccessSolid}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsBuy}" Value="False">
+                                                <Setter Property="Foreground" Value="{DynamicResource BrDangerSolid}"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding IsCancelled}" Value="True">
+                                                <Setter Property="TextDecorations" Value="Strikethrough"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+                            <DataGridTextColumn Header="الوزن (غرام)" Binding="{Binding SignedWeightDisplay}"
+                                                Width="140" SortMemberPath="Weight">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="FontWeight" Value="Bold"/>
+                                        <Setter Property="FontSize" Value="14.5"/>
+                                        <Setter Property="Foreground" Value="{DynamicResource BrSuccessSolid}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsBuy}" Value="False">
+                                                <Setter Property="Foreground" Value="{DynamicResource BrDangerSolid}"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding IsCancelled}" Value="True">
+                                                <Setter Property="TextDecorations" Value="Strikethrough"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+                            <DataGridTextColumn Header="القيمة" Binding="{Binding CostWithSymbol}" Width="160"
+                                                SortMemberPath="CostAmount"/>
+
+                            <DataGridTextColumn Header="الملاحظة" Binding="{Binding Notes}" Width="*">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+                                        <Setter Property="ToolTip" Value="{Binding Notes}"/>
+                                        <Setter Property="Foreground" Value="{DynamicResource BrForegroundSoft}"/>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+                            <DataGridTemplateColumn Header="الحالة" Width="100" SortMemberPath="IsCancelled">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Border x:Name="bd" Style="{StaticResource sBadgeSuccess}">
+                                            <TextBlock x:Name="tx" Text="{Binding StateDisplay}" FontSize="12" FontWeight="SemiBold"
+                                                       Foreground="{DynamicResource BrSuccessSolid}"/>
+                                        </Border>
+                                        <DataTemplate.Triggers>
+                                            <DataTrigger Binding="{Binding IsCancelled}" Value="True">
+                                                <Setter TargetName="bd" Property="Background" Value="{DynamicResource BrDangerSoft}"/>
+                                                <Setter TargetName="tx" Property="Foreground" Value="{DynamicResource BrDangerSolid}"/>
+                                            </DataTrigger>
+                                        </DataTemplate.Triggers>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                            <DataGridTemplateColumn Header="الإجراءات" Width="180">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Button x:Name="btnEdit" Content="تعديل" Style="{StaticResource sButtonFlatSmall}"
+                                                    h:clsIcon.Glyph="&#xE70F;" Margin="0,0,6,0" Click="BtnEditRow_Click"/>
+                                            <Button x:Name="btnCancel" Content="إلغاء" Style="{StaticResource sButtonFlatDangerSmall}"
+                                                    h:clsIcon.Glyph="&#xE711;" Click="BtnCancelRow_Click"/>
+                                            <Button x:Name="btnRestore" Content="إعادة تفعيل" Style="{StaticResource sButtonFlatSuccessSmall}"
+                                                    h:clsIcon.Glyph="&#xE7A7;" Click="BtnRestoreRow_Click"/>
+                                        </StackPanel>
+                                        <DataTemplate.Triggers>
+                                            <DataTrigger Binding="{Binding CanEdit}" Value="False">
+                                                <Setter TargetName="btnEdit" Property="Visibility" Value="Collapsed"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding CanCancel}" Value="False">
+                                                <Setter TargetName="btnCancel" Property="Visibility" Value="Collapsed"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding CanRestore}" Value="False">
+                                                <Setter TargetName="btnRestore" Property="Visibility" Value="Collapsed"/>
+                                            </DataTrigger>
+                                        </DataTemplate.Triggers>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <StackPanel x:Name="pnlEmpty" Visibility="Collapsed" HorizontalAlignment="Center"
+                                VerticalAlignment="Center" IsHitTestVisible="False" Margin="0,40,0,0">
+                        <Border Style="{StaticResource sIconTileGold}" Width="60" Height="60" CornerRadius="18"
+                                HorizontalAlignment="Center" Opacity="0.9">
+                            <TextBlock Text="&#x25C6;" FontSize="26" Foreground="{DynamicResource BrGoldText}"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <TextBlock x:Name="txtEmptyTitle" Style="{StaticResource sSectionTitle}"
+                                   HorizontalAlignment="Center" Margin="0,18,0,6"/>
+                        <TextBlock x:Name="txtEmptyHint" Style="{StaticResource sTextSoft}"
+                                   HorizontalAlignment="Center" TextAlignment="Center"/>
+                    </StackPanel>
+
+                    <TextBlock x:Name="txtLoading" Text="جارٍ التحميل..." Style="{StaticResource sTextSoft}"
+                               HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,40,0,0"/>
+                </Grid>
+
+                <!-- شريط مجاميع الصفوف الظاهرة -->
+                <uc:ucSummaryBar x:Name="barSummary" Grid.Row="2" Margin="16,2,16,16"/>
+            </Grid>
+        </ContentControl>
+    </Grid>
+</UserControl>

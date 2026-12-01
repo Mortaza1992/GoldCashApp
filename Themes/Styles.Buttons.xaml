@@ -1,0 +1,482 @@
+﻿<!--
+    الملف ستايلات الازرار
+    الدور اربعة انواع من الازرار الممتلئة وزر شفاف وزر ايقونة فقط
+    المميزات
+      لمعة علوية رقيقة تعطي بعدا للزر الممتلئ
+      طبقة تمرير تظهر بتلاش ناعم بدلا من تبدل اللون المفاجئ
+      ارتفاع طفيف عند التمرير وانضغاط عند الضغط
+      حلقة تركيز عند التنقل بلوحة المفاتيح
+      ظل او توهج ملون يطابق لون الزر ويتحكم به محرك الثيم
+    الايقونة تأتي من الخاصية المرفقة
+    GoldCashApp.Helpers.clsIcon.Glyph
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:h="clr-namespace:GoldCashApp.Helpers"
+                    xmlns:cc="clr-namespace:GoldCashApp.CustomControls">
+
+    <FontFamily x:Key="BtnFontIcons">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
+
+    <!-- =============================( القالب الممتلئ )============================= -->
+
+    <ControlTemplate x:Key="tplButtonFilled" TargetType="Button">
+        <Grid x:Name="root" RenderTransformOrigin="0.5,0.5">
+            <Grid.RenderTransform>
+                <TransformGroup>
+                    <ScaleTransform x:Name="scale" ScaleX="1" ScaleY="1"/>
+                    <TranslateTransform x:Name="lift" Y="0"/>
+                </TransformGroup>
+            </Grid.RenderTransform>
+
+            <!-- ظل او توهج بلون الزر نفسه بحسب اعدادات لوحة الثيم -->
+            <cc:ccElevation Kind="Control" CornerRadius="10" Tint="{TemplateBinding Background}"/>
+
+            <Border x:Name="ring" Margin="-3" CornerRadius="13" BorderThickness="2.5"
+                    BorderBrush="{DynamicResource BrAccentRing}" Opacity="0" IsHitTestVisible="False"/>
+
+            <Border x:Name="bd" CornerRadius="10" Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                <Grid>
+                    <Border CornerRadius="10" IsHitTestVisible="False">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                <GradientStop Color="#33FFFFFF" Offset="0"/>
+                                <GradientStop Color="#00FFFFFF" Offset="0.55"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                    </Border>
+                    <Border x:Name="hover" CornerRadius="10" Background="#26FFFFFF" Opacity="0" IsHitTestVisible="False"/>
+                    <Border x:Name="press" CornerRadius="10" Background="#2A000000" Opacity="0" IsHitTestVisible="False"/>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                Margin="{TemplateBinding Padding}">
+                        <TextBlock x:Name="icon" FontFamily="{StaticResource BtnFontIcons}" FontSize="15"
+                                   Foreground="{TemplateBinding Foreground}" VerticalAlignment="Center"
+                                   Margin="0,0,8,0"
+                                   Text="{Binding Path=(h:clsIcon.Glyph), RelativeSource={RelativeSource TemplatedParent}}"/>
+                        <ContentPresenter x:Name="content" RecognizesAccessKey="True" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <ControlTemplate.Triggers>
+            <DataTrigger Binding="{Binding Path=(h:clsIcon.Glyph), RelativeSource={RelativeSource TemplatedParent}}" Value="">
+                <Setter TargetName="icon" Property="Visibility" Value="Collapsed"/>
+            </DataTrigger>
+
+            <Trigger Property="IsMouseOver" Value="True">
+                <Trigger.EnterActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="hover" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.16"/>
+                            <DoubleAnimation Storyboard.TargetName="lift" Storyboard.TargetProperty="Y" To="-1.5" Duration="0:0:0.2">
+                                <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction>
+                            </DoubleAnimation>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </Trigger.EnterActions>
+                <Trigger.ExitActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="hover" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.22"/>
+                            <DoubleAnimation Storyboard.TargetName="lift" Storyboard.TargetProperty="Y" To="0" Duration="0:0:0.22">
+                                <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction>
+                            </DoubleAnimation>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </Trigger.ExitActions>
+            </Trigger>
+
+            <Trigger Property="IsPressed" Value="True">
+                <Trigger.EnterActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="press" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.06"/>
+                            <DoubleAnimation Storyboard.TargetName="scale" Storyboard.TargetProperty="ScaleX" To="0.975" Duration="0:0:0.08"/>
+                            <DoubleAnimation Storyboard.TargetName="scale" Storyboard.TargetProperty="ScaleY" To="0.975" Duration="0:0:0.08"/>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </Trigger.EnterActions>
+                <Trigger.ExitActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="press" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.18"/>
+                            <DoubleAnimation Storyboard.TargetName="scale" Storyboard.TargetProperty="ScaleX" To="1" Duration="0:0:0.22">
+                                <DoubleAnimation.EasingFunction><BackEase EasingMode="EaseOut" Amplitude="0.5"/></DoubleAnimation.EasingFunction>
+                            </DoubleAnimation>
+                            <DoubleAnimation Storyboard.TargetName="scale" Storyboard.TargetProperty="ScaleY" To="1" Duration="0:0:0.22">
+                                <DoubleAnimation.EasingFunction><BackEase EasingMode="EaseOut" Amplitude="0.5"/></DoubleAnimation.EasingFunction>
+                            </DoubleAnimation>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </Trigger.ExitActions>
+            </Trigger>
+
+            <Trigger Property="IsKeyboardFocused" Value="True">
+                <Setter TargetName="ring" Property="Opacity" Value="1"/>
+            </Trigger>
+
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter TargetName="root" Property="Opacity" Value="0.45"/>
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <!-- =============================( القالب الشفاف )============================= -->
+
+    <ControlTemplate x:Key="tplButtonGhost" TargetType="Button">
+        <Grid x:Name="root" RenderTransformOrigin="0.5,0.5">
+            <Grid.RenderTransform>
+                <TransformGroup>
+                    <ScaleTransform x:Name="scale" ScaleX="1" ScaleY="1"/>
+                </TransformGroup>
+            </Grid.RenderTransform>
+
+            <Border x:Name="ring" Margin="-3" CornerRadius="13" BorderThickness="2.5"
+                    BorderBrush="{DynamicResource BrAccentRing}" Opacity="0" IsHitTestVisible="False"/>
+
+            <Border x:Name="bd" CornerRadius="10" Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                <Grid>
+                    <Border x:Name="hover" CornerRadius="9" Opacity="0" IsHitTestVisible="False"
+                            Background="{Binding Path=(h:clsButtonVisual.HoverBrush), RelativeSource={RelativeSource TemplatedParent}}"/>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                Margin="{TemplateBinding Padding}">
+                        <TextBlock x:Name="icon" FontFamily="{StaticResource BtnFontIcons}" FontSize="15"
+                                   Foreground="{TemplateBinding Foreground}" VerticalAlignment="Center"
+                                   Margin="0,0,8,0"
+                                   Text="{Binding Path=(h:clsIcon.Glyph), RelativeSource={RelativeSource TemplatedParent}}"/>
+                        <ContentPresenter x:Name="content" RecognizesAccessKey="True" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <ControlTemplate.Triggers>
+            <DataTrigger Binding="{Binding Path=(h:clsIcon.Glyph), RelativeSource={RelativeSource TemplatedParent}}" Value="">
+                <Setter TargetName="icon" Property="Visibility" Value="Collapsed"/>
+            </DataTrigger>
+
+            <Trigger Property="IsMouseOver" Value="True">
+                <Trigger.EnterActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="hover" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.15"/>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </Trigger.EnterActions>
+                <Trigger.ExitActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="hover" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.22"/>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </Trigger.ExitActions>
+            </Trigger>
+
+            <Trigger Property="IsPressed" Value="True">
+                <Trigger.EnterActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="scale" Storyboard.TargetProperty="ScaleX" To="0.97" Duration="0:0:0.08"/>
+                            <DoubleAnimation Storyboard.TargetName="scale" Storyboard.TargetProperty="ScaleY" To="0.97" Duration="0:0:0.08"/>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </Trigger.EnterActions>
+                <Trigger.ExitActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="scale" Storyboard.TargetProperty="ScaleX" To="1" Duration="0:0:0.2"/>
+                            <DoubleAnimation Storyboard.TargetName="scale" Storyboard.TargetProperty="ScaleY" To="1" Duration="0:0:0.2"/>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </Trigger.ExitActions>
+            </Trigger>
+
+            <Trigger Property="IsKeyboardFocused" Value="True">
+                <Setter TargetName="ring" Property="Opacity" Value="1"/>
+            </Trigger>
+
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter TargetName="root" Property="Opacity" Value="0.4"/>
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <!-- =============================( قالب زر الايقونة )============================= -->
+
+    <ControlTemplate x:Key="tplButtonIcon" TargetType="Button">
+        <Grid x:Name="root" RenderTransformOrigin="0.5,0.5">
+            <Grid.RenderTransform>
+                <ScaleTransform x:Name="scale" ScaleX="1" ScaleY="1"/>
+            </Grid.RenderTransform>
+
+            <Border x:Name="ring" Margin="-3" CornerRadius="13" BorderThickness="2.5"
+                    BorderBrush="{DynamicResource BrAccentRing}" Opacity="0" IsHitTestVisible="False"/>
+
+            <Border x:Name="bd" CornerRadius="10" Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                <Grid>
+                    <Border x:Name="hover" CornerRadius="9" Opacity="0" IsHitTestVisible="False"
+                            Background="{Binding Path=(h:clsButtonVisual.HoverBrush), RelativeSource={RelativeSource TemplatedParent}}"/>
+                    <TextBlock FontFamily="{StaticResource BtnFontIcons}" FontSize="16"
+                               Foreground="{TemplateBinding Foreground}"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"
+                               Text="{Binding Path=(h:clsIcon.Glyph), RelativeSource={RelativeSource TemplatedParent}}"/>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Trigger.EnterActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="hover" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.15"/>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </Trigger.EnterActions>
+                <Trigger.ExitActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="hover" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.22"/>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </Trigger.ExitActions>
+            </Trigger>
+
+            <Trigger Property="IsPressed" Value="True">
+                <Trigger.EnterActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="scale" Storyboard.TargetProperty="ScaleX" To="0.92" Duration="0:0:0.08"/>
+                            <DoubleAnimation Storyboard.TargetName="scale" Storyboard.TargetProperty="ScaleY" To="0.92" Duration="0:0:0.08"/>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </Trigger.EnterActions>
+                <Trigger.ExitActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="scale" Storyboard.TargetProperty="ScaleX" To="1" Duration="0:0:0.22">
+                                <DoubleAnimation.EasingFunction><BackEase EasingMode="EaseOut" Amplitude="0.6"/></DoubleAnimation.EasingFunction>
+                            </DoubleAnimation>
+                            <DoubleAnimation Storyboard.TargetName="scale" Storyboard.TargetProperty="ScaleY" To="1" Duration="0:0:0.22">
+                                <DoubleAnimation.EasingFunction><BackEase EasingMode="EaseOut" Amplitude="0.6"/></DoubleAnimation.EasingFunction>
+                            </DoubleAnimation>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </Trigger.ExitActions>
+            </Trigger>
+
+            <Trigger Property="IsKeyboardFocused" Value="True">
+                <Setter TargetName="ring" Property="Opacity" Value="1"/>
+            </Trigger>
+
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter TargetName="root" Property="Opacity" Value="0.4"/>
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <!-- =============================( الستايل الاساسي المشترك )============================= -->
+
+    <Style x:Key="sButtonBase" TargetType="Button">
+        <Setter Property="OverridesDefaultStyle" Value="True"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="FontSize" Value="13.5"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Padding" Value="18,0"/>
+        <Setter Property="MinHeight" Value="40"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="BorderBrush" Value="Transparent"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Foreground" Value="{DynamicResource BrForeground}"/>
+        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="SnapsToDevicePixels" Value="True"/>
+        <Setter Property="Template" Value="{StaticResource tplButtonFilled}"/>
+    </Style>
+
+    <!-- =============================( الازرار الممتلئة )============================= -->
+
+    <Style x:Key="sButtonPrimary" TargetType="Button" BasedOn="{StaticResource sButtonBase}">
+        <Setter Property="Background" Value="{DynamicResource BrAccent}"/>
+        <Setter Property="Foreground" Value="{DynamicResource BrOnAccent}"/>
+    </Style>
+
+    <Style x:Key="sButtonSuccess" TargetType="Button" BasedOn="{StaticResource sButtonBase}">
+        <Setter Property="Background" Value="{DynamicResource BrSuccess}"/>
+        <Setter Property="Foreground" Value="{DynamicResource BrOnAccent}"/>
+    </Style>
+
+    <Style x:Key="sButtonDanger" TargetType="Button" BasedOn="{StaticResource sButtonBase}">
+        <Setter Property="Background" Value="{DynamicResource BrDanger}"/>
+        <Setter Property="Foreground" Value="{DynamicResource BrOnAccent}"/>
+    </Style>
+
+    <Style x:Key="sButtonGold" TargetType="Button" BasedOn="{StaticResource sButtonBase}">
+        <Setter Property="Background" Value="{DynamicResource BrGold}"/>
+        <Setter Property="Foreground" Value="{DynamicResource BrGoldText}"/>
+    </Style>
+
+    <!-- =============================( الازرار الشفافة )============================= -->
+
+    <Style x:Key="sButtonGhost" TargetType="Button" BasedOn="{StaticResource sButtonBase}">
+        <Setter Property="Template" Value="{StaticResource tplButtonGhost}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource BrBorderStrong}"/>
+        <Setter Property="Background" Value="{DynamicResource BrCardSolid}"/>
+        <Setter Property="h:clsButtonVisual.HoverBrush" Value="{DynamicResource BrMuted}"/>
+    </Style>
+
+    <Style x:Key="sButtonGhostDanger" TargetType="Button" BasedOn="{StaticResource sButtonGhost}">
+        <Setter Property="Foreground" Value="{DynamicResource BrDangerSolid}"/>
+        <Setter Property="h:clsButtonVisual.HoverBrush" Value="{DynamicResource BrDangerSoft}"/>
+    </Style>
+
+    <Style x:Key="sButtonGhostAccent" TargetType="Button" BasedOn="{StaticResource sButtonGhost}">
+        <Setter Property="Foreground" Value="{DynamicResource BrAccentSolid}"/>
+        <Setter Property="h:clsButtonVisual.HoverBrush" Value="{DynamicResource BrAccentSoft}"/>
+    </Style>
+
+    <!-- زر بدون اطار للاجراءات داخل الصفوف -->
+    <Style x:Key="sButtonFlat" TargetType="Button" BasedOn="{StaticResource sButtonGhost}">
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="FontWeight" Value="Medium"/>
+        <Setter Property="Foreground" Value="{DynamicResource BrAccentSolid}"/>
+        <Setter Property="h:clsButtonVisual.HoverBrush" Value="{DynamicResource BrAccentSoft}"/>
+    </Style>
+
+    <Style x:Key="sButtonFlatDanger" TargetType="Button" BasedOn="{StaticResource sButtonFlat}">
+        <Setter Property="Foreground" Value="{DynamicResource BrDangerSolid}"/>
+        <Setter Property="h:clsButtonVisual.HoverBrush" Value="{DynamicResource BrDangerSoft}"/>
+    </Style>
+
+    <Style x:Key="sButtonFlatSuccess" TargetType="Button" BasedOn="{StaticResource sButtonFlat}">
+        <Setter Property="Foreground" Value="{DynamicResource BrSuccessSolid}"/>
+        <Setter Property="h:clsButtonVisual.HoverBrush" Value="{DynamicResource BrSuccessSoft}"/>
+    </Style>
+
+    <!-- =============================( النسخ الصغيرة )============================= -->
+
+    <Style x:Key="sButtonSmall" TargetType="Button" BasedOn="{StaticResource sButtonGhost}">
+        <Setter Property="FontSize" Value="12.5"/>
+        <Setter Property="MinHeight" Value="32"/>
+        <Setter Property="Padding" Value="12,0"/>
+    </Style>
+
+    <Style x:Key="sButtonFlatSmall" TargetType="Button" BasedOn="{StaticResource sButtonFlat}">
+        <Setter Property="FontSize" Value="12.5"/>
+        <Setter Property="MinHeight" Value="32"/>
+        <Setter Property="Padding" Value="10,0"/>
+    </Style>
+
+    <Style x:Key="sButtonFlatDangerSmall" TargetType="Button" BasedOn="{StaticResource sButtonFlatDanger}">
+        <Setter Property="FontSize" Value="12.5"/>
+        <Setter Property="MinHeight" Value="32"/>
+        <Setter Property="Padding" Value="10,0"/>
+    </Style>
+
+    <Style x:Key="sButtonFlatSuccessSmall" TargetType="Button" BasedOn="{StaticResource sButtonFlatSuccess}">
+        <Setter Property="FontSize" Value="12.5"/>
+        <Setter Property="MinHeight" Value="32"/>
+        <Setter Property="Padding" Value="10,0"/>
+    </Style>
+
+    <!-- =============================( زر الايقونة )============================= -->
+
+    <Style x:Key="sButtonIcon" TargetType="Button" BasedOn="{StaticResource sButtonGhost}">
+        <Setter Property="Template" Value="{StaticResource tplButtonIcon}"/>
+        <Setter Property="Width" Value="40"/>
+        <Setter Property="Height" Value="40"/>
+        <Setter Property="Padding" Value="0"/>
+    </Style>
+
+    <Style x:Key="sButtonIconFlat" TargetType="Button" BasedOn="{StaticResource sButtonIcon}">
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Foreground" Value="{DynamicResource BrForegroundSoft}"/>
+    </Style>
+
+    <!-- =============================( ازرار اطار النافذة )============================= -->
+    <!--
+        تصميم خفيف بدون ظلال ولا حركات متحركة لان هذه الازرار تعيش دائما فوق الواجهة
+        التمرير والضغط يغيران لون الخلفية فقط
+        زر الاغلاق يتحول الى الاحمر عند التمرير
+    -->
+
+    <ControlTemplate x:Key="tplButtonCaption" TargetType="Button">
+        <Border x:Name="bd" Background="Transparent" CornerRadius="9" SnapsToDevicePixels="True">
+            <TextBlock x:Name="icon" FontFamily="{StaticResource BtnFontIcons}" FontSize="11"
+                       Foreground="{TemplateBinding Foreground}"
+                       HorizontalAlignment="Center" VerticalAlignment="Center"
+                       Text="{Binding Path=(h:clsIcon.Glyph), RelativeSource={RelativeSource TemplatedParent}}"/>
+        </Border>
+        <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="bd" Property="Background" Value="{DynamicResource BrRowSelected}"/>
+                <Setter TargetName="icon" Property="Foreground" Value="{DynamicResource BrForeground}"/>
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="bd" Property="Opacity" Value="0.75"/>
+            </Trigger>
+            <Trigger Property="IsKeyboardFocused" Value="True">
+                <Setter TargetName="bd" Property="BorderBrush" Value="{DynamicResource BrAccentRing}"/>
+                <Setter TargetName="bd" Property="BorderThickness" Value="2"/>
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter TargetName="bd" Property="Opacity" Value="0.4"/>
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <ControlTemplate x:Key="tplButtonCaptionClose" TargetType="Button">
+        <Border x:Name="bd" Background="Transparent" CornerRadius="9" SnapsToDevicePixels="True">
+            <TextBlock x:Name="icon" FontFamily="{StaticResource BtnFontIcons}" FontSize="11"
+                       Foreground="{TemplateBinding Foreground}"
+                       HorizontalAlignment="Center" VerticalAlignment="Center"
+                       Text="{Binding Path=(h:clsIcon.Glyph), RelativeSource={RelativeSource TemplatedParent}}"/>
+        </Border>
+        <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="bd" Property="Background" Value="{DynamicResource BrDangerSolid}"/>
+                <Setter TargetName="icon" Property="Foreground" Value="White"/>
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="bd" Property="Opacity" Value="0.75"/>
+            </Trigger>
+            <Trigger Property="IsKeyboardFocused" Value="True">
+                <Setter TargetName="bd" Property="BorderBrush" Value="{DynamicResource BrAccentRing}"/>
+                <Setter TargetName="bd" Property="BorderThickness" Value="2"/>
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter TargetName="bd" Property="Opacity" Value="0.4"/>
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <Style x:Key="sButtonCaption" TargetType="Button">
+        <Setter Property="OverridesDefaultStyle" Value="True"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Focusable" Value="True"/>
+        <Setter Property="Cursor" Value="Arrow"/>
+        <Setter Property="Width" Value="42"/>
+        <Setter Property="Height" Value="32"/>
+        <Setter Property="Margin" Value="2,0,0,0"/>
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Foreground" Value="{DynamicResource BrForegroundSoft}"/>
+        <Setter Property="SnapsToDevicePixels" Value="True"/>
+        <Setter Property="Template" Value="{StaticResource tplButtonCaption}"/>
+    </Style>
+
+    <Style x:Key="sButtonCaptionClose" TargetType="Button" BasedOn="{StaticResource sButtonCaption}">
+        <Setter Property="Template" Value="{StaticResource tplButtonCaptionClose}"/>
+    </Style>
+
+</ResourceDictionary>

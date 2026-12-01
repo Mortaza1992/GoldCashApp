@@ -1,0 +1,245 @@
+﻿<!--
+    الملف ستايلات عناصر التحكم
+    الدور شريط تمرير القيم وزر الاختيار الدائري ومفتاح التشغيل والايقاف
+    تستخدم في لوحة الثيم العائمة
+    شريحة التبويب
+      زر اختيار مستدير للتبويبات ولاختيار هدف التحرير
+    الشريط
+      مسار رفيع ينمو جزؤه الممتلئ بلون الثيم ومقبض دائري يكبر عند الامساك به
+    زر الاختيار الدائري
+      دائرة بنقطة داخلية بلون الثيم وبجانبها النص
+    مفتاح التشغيل
+      مسار بيضاوي ينتقل مقبضه الى الجهة الاخرى ويتلون المسار عند التفعيل
+    كل الالوان بالمرجع الديناميكي فتتبع الثيم الفاتح والداكن وتغييرات لوحة الثيم لحظيا
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- =============================( شريط تمرير القيم )============================= -->
+
+    <Style x:Key="sSliderFillButton" TargetType="RepeatButton">
+        <Setter Property="OverridesDefaultStyle" Value="True"/>
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="IsTabStop" Value="False"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RepeatButton">
+                    <Border Background="Transparent" Height="26">
+                        <Border Height="6" CornerRadius="3" Background="{DynamicResource BrAccentSolid}"
+                                VerticalAlignment="Center"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="sSliderEmptyButton" TargetType="RepeatButton">
+        <Setter Property="OverridesDefaultStyle" Value="True"/>
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="IsTabStop" Value="False"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RepeatButton">
+                    <Border Background="Transparent" Height="26"/>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="sSliderThumb" TargetType="Thumb">
+        <Setter Property="OverridesDefaultStyle" Value="True"/>
+        <Setter Property="Width" Value="20"/>
+        <Setter Property="Height" Value="20"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Thumb">
+                    <Grid x:Name="grow" RenderTransformOrigin="0.5,0.5">
+                        <Ellipse x:Name="halo" Margin="-5" Fill="{DynamicResource BrAccentRing}" Opacity="0"/>
+                        <Ellipse x:Name="dot" Fill="{DynamicResource BrCardSolid}"
+                                 Stroke="{DynamicResource BrAccentSolid}" StrokeThickness="2.5"/>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="halo" Property="Opacity" Value="0.7"/>
+                        </Trigger>
+                        <Trigger Property="IsDragging" Value="True">
+                            <Setter TargetName="halo" Property="Opacity" Value="1"/>
+                            <Setter TargetName="grow" Property="RenderTransform">
+                                <Setter.Value>
+                                    <ScaleTransform ScaleX="1.12" ScaleY="1.12"/>
+                                </Setter.Value>
+                            </Setter>
+                            <Setter TargetName="dot" Property="Fill" Value="{DynamicResource BrAccentSoft}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <ControlTemplate x:Key="tplSlider" TargetType="Slider">
+        <Grid Height="26" Background="Transparent">
+            <Border Height="6" CornerRadius="3" VerticalAlignment="Center"
+                    Background="{DynamicResource BrMuted}"
+                    BorderBrush="{DynamicResource BrBorder}" BorderThickness="1"/>
+            <Track x:Name="PART_Track">
+                <Track.DecreaseRepeatButton>
+                    <RepeatButton Command="Slider.DecreaseLarge" Style="{StaticResource sSliderFillButton}"/>
+                </Track.DecreaseRepeatButton>
+                <Track.IncreaseRepeatButton>
+                    <RepeatButton Command="Slider.IncreaseLarge" Style="{StaticResource sSliderEmptyButton}"/>
+                </Track.IncreaseRepeatButton>
+                <Track.Thumb>
+                    <Thumb Style="{StaticResource sSliderThumb}"/>
+                </Track.Thumb>
+            </Track>
+        </Grid>
+        <ControlTemplate.Triggers>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Opacity" Value="0.45"/>
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <Style x:Key="sSlider" TargetType="Slider">
+        <Setter Property="OverridesDefaultStyle" Value="True"/>
+        <Setter Property="Focusable" Value="True"/>
+        <Setter Property="IsMoveToPointEnabled" Value="True"/>
+        <Setter Property="Minimum" Value="0"/>
+        <Setter Property="Maximum" Value="100"/>
+        <Setter Property="Template" Value="{StaticResource tplSlider}"/>
+    </Style>
+
+    <!-- =============================( زر الاختيار الدائري )============================= -->
+
+    <Style x:Key="sRadio" TargetType="RadioButton">
+        <Setter Property="OverridesDefaultStyle" Value="True"/>
+        <Setter Property="Foreground" Value="{DynamicResource BrForeground}"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Margin" Value="0,0,16,0"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RadioButton">
+                    <StackPanel Orientation="Horizontal" Background="Transparent">
+                        <Grid Width="20" Height="20" VerticalAlignment="Center">
+                            <Ellipse x:Name="halo" Margin="-4" Fill="{DynamicResource BrAccentRing}" Opacity="0"/>
+                            <Ellipse x:Name="ring" Fill="{DynamicResource BrInput}"
+                                     Stroke="{DynamicResource BrBorderStrong}" StrokeThickness="1.5"/>
+                            <Ellipse x:Name="dot" Width="10" Height="10" Fill="{DynamicResource BrAccentSolid}"
+                                     Opacity="0" RenderTransformOrigin="0.5,0.5">
+                                <Ellipse.RenderTransform>
+                                    <ScaleTransform ScaleX="0.3" ScaleY="0.3"/>
+                                </Ellipse.RenderTransform>
+                            </Ellipse>
+                        </Grid>
+                        <ContentPresenter Margin="8,0,0,0" VerticalAlignment="Center" RecognizesAccessKey="True"/>
+                    </StackPanel>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="halo" Property="Opacity" Value="0.8"/>
+                            <Setter TargetName="ring" Property="Stroke" Value="{DynamicResource BrAccentSolid}"/>
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="halo" Property="Opacity" Value="1"/>
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="ring" Property="Stroke" Value="{DynamicResource BrAccentSolid}"/>
+                            <Setter TargetName="dot" Property="Opacity" Value="1"/>
+                            <Setter TargetName="dot" Property="RenderTransform">
+                                <Setter.Value>
+                                    <ScaleTransform ScaleX="1" ScaleY="1"/>
+                                </Setter.Value>
+                            </Setter>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.45"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- =============================( شريحة التبويب )============================= -->
+    <!--
+        زر اختيار بشكل شريحة مستديرة
+        يستعمل لتبويبات لوحة الثيم ولاختيار لون بداية التدرج او نهايته
+        الشريحة المختارة تتلون بلون الثيم الفاتح ويتلون نصها بلون الثيم
+    -->
+
+    <Style x:Key="sTabChip" TargetType="RadioButton">
+        <Setter Property="OverridesDefaultStyle" Value="True"/>
+        <Setter Property="Foreground" Value="{DynamicResource BrForegroundSoft}"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="FontWeight" Value="Medium"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Padding" Value="12,7"/>
+        <Setter Property="Margin" Value="0,0,6,0"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RadioButton">
+                    <Border x:Name="bd" CornerRadius="10" Background="Transparent"
+                            BorderBrush="Transparent" BorderThickness="1"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
+                                          TextElement.Foreground="{TemplateBinding Foreground}"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="bd" Property="Background" Value="{DynamicResource BrMuted}"/>
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="bd" Property="BorderBrush" Value="{DynamicResource BrAccentRing}"/>
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="bd" Property="Background" Value="{DynamicResource BrAccentSoft}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource BrAccentSolid}"/>
+                            <Setter Property="FontWeight" Value="SemiBold"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- =============================( مفتاح التشغيل والايقاف )============================= -->
+
+    <Style x:Key="sToggleSwitch" TargetType="ToggleButton">
+        <Setter Property="OverridesDefaultStyle" Value="True"/>
+        <Setter Property="Foreground" Value="{DynamicResource BrForeground}"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToggleButton">
+                    <StackPanel Orientation="Horizontal" Background="Transparent">
+                        <Grid Width="44" Height="24" VerticalAlignment="Center">
+                            <Border x:Name="halo" Margin="-3" CornerRadius="15" Opacity="0"
+                                    Background="{DynamicResource BrAccentRing}"/>
+                            <Border x:Name="track" CornerRadius="12" Background="{DynamicResource BrBorderStrong}"/>
+                            <Border x:Name="fill" CornerRadius="12" Background="{DynamicResource BrAccent}" Opacity="0"/>
+                            <Ellipse x:Name="knob" Width="18" Height="18" Margin="3,0" Fill="White"
+                                     HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                        </Grid>
+                        <ContentPresenter Margin="10,0,0,0" VerticalAlignment="Center" RecognizesAccessKey="True"/>
+                    </StackPanel>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="halo" Property="Opacity" Value="0.8"/>
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="fill" Property="Opacity" Value="1"/>
+                            <Setter TargetName="knob" Property="HorizontalAlignment" Value="Right"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.45"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+</ResourceDictionary>

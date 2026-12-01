@@ -1,0 +1,93 @@
+﻿<UserControl x:Class="GoldCashApp.UserControls.ucColorPicker"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FlowDirection="LeftToRight"
+             FontFamily="{StaticResource FontMain}"
+             Focusable="False" IsTabStop="False">
+    <!--
+        منتقي الالوان
+        مربع كبير يحدد التشبع افقيا والسطوع رأسيا لدرجة اللون المختارة
+        وشريط تحته يحدد درجة اللون
+        وتحتهما معاينة اللون وحقل لكتابة الرمز السداسي
+        اتجاه التدرج من اليسار لليمين دائما حتى تطابق الاحداثيات ما يراه المستخدم
+    -->
+    <StackPanel>
+
+        <!-- مربع التشبع والسطوع -->
+        <Border x:Name="boxSv" Height="132" CornerRadius="10" Cursor="Cross"
+                BorderBrush="{DynamicResource BrBorder}" BorderThickness="1" Background="Transparent"
+                SizeChanged="Box_SizeChanged"
+                MouseLeftButtonDown="BoxSv_MouseLeftButtonDown"
+                MouseMove="BoxSv_MouseMove"
+                MouseLeftButtonUp="BoxSv_MouseLeftButtonUp">
+            <Grid ClipToBounds="True">
+                <Border x:Name="bgHue" CornerRadius="9" IsHitTestVisible="False"/>
+                <Border CornerRadius="9" IsHitTestVisible="False">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                            <GradientStop Color="#FFFFFFFF" Offset="0"/>
+                            <GradientStop Color="#00FFFFFF" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+                </Border>
+                <Border CornerRadius="9" IsHitTestVisible="False">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                            <GradientStop Color="#00000000" Offset="0"/>
+                            <GradientStop Color="#FF000000" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+                </Border>
+                <Canvas x:Name="cvSv" IsHitTestVisible="False">
+                    <Ellipse x:Name="thumbSv" Width="18" Height="18" Fill="Transparent"
+                             Stroke="White" StrokeThickness="2.5"/>
+                    <Ellipse x:Name="thumbSvOuter" Width="22" Height="22" Fill="Transparent"
+                             Stroke="#59000000" StrokeThickness="1"/>
+                </Canvas>
+            </Grid>
+        </Border>
+
+        <!-- شريط درجة اللون -->
+        <Border x:Name="boxHue" Height="16" Margin="0,12,0,0" CornerRadius="8" Cursor="Hand"
+                BorderBrush="{DynamicResource BrBorder}" BorderThickness="1"
+                SizeChanged="Box_SizeChanged"
+                MouseLeftButtonDown="BoxHue_MouseLeftButtonDown"
+                MouseMove="BoxHue_MouseMove"
+                MouseLeftButtonUp="BoxHue_MouseLeftButtonUp">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                    <GradientStop Color="#FF0000" Offset="0"/>
+                    <GradientStop Color="#FFFF00" Offset="0.1667"/>
+                    <GradientStop Color="#00FF00" Offset="0.3333"/>
+                    <GradientStop Color="#00FFFF" Offset="0.5"/>
+                    <GradientStop Color="#0000FF" Offset="0.6667"/>
+                    <GradientStop Color="#FF00FF" Offset="0.8333"/>
+                    <GradientStop Color="#FF0000" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.Background>
+            <Canvas x:Name="cvHue" IsHitTestVisible="False" ClipToBounds="False">
+                <Ellipse x:Name="thumbHue" Width="20" Height="20" Stroke="White" StrokeThickness="2.5"
+                         Canvas.Top="-3"/>
+                <Ellipse x:Name="thumbHueOuter" Width="24" Height="24" Fill="Transparent"
+                         Stroke="#59000000" StrokeThickness="1" Canvas.Top="-5"/>
+            </Canvas>
+        </Border>
+
+        <!-- المعاينة والرمز السداسي -->
+        <Grid Margin="0,12,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border x:Name="swatch" Width="38" Height="38" CornerRadius="11"
+                    BorderBrush="{DynamicResource BrBorderStrong}" BorderThickness="1"/>
+
+            <TextBox x:Name="txtHex" Grid.Column="1" Margin="10,0,0,0" MaxLength="9"
+                     Style="{StaticResource sTextBox}" VerticalContentAlignment="Center"
+                     FontFamily="Consolas, Segoe UI" CharacterCasing="Upper"
+                     TextChanged="TxtHex_TextChanged" LostFocus="TxtHex_LostFocus"
+                     PreviewKeyDown="TxtHex_PreviewKeyDown"/>
+        </Grid>
+    </StackPanel>
+</UserControl>

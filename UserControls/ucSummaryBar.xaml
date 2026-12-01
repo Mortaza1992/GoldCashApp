@@ -1,0 +1,12 @@
+﻿<UserControl x:Class="GoldCashApp.UserControls.ucSummaryBar"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FlowDirection="RightToLeft"
+             FontFamily="{StaticResource FontMain}"
+             Focusable="False" IsTabStop="False">
+    <!-- شريط سفلي ناعم يعرض مجاميع الجدول وتتوزع خاناته بالتساوي -->
+    <Border Background="{DynamicResource BrToolbar}" BorderBrush="{DynamicResource BrBorder}"
+            BorderThickness="1" CornerRadius="12" Padding="6,12">
+        <UniformGrid x:Name="pnlItems" Rows="1"/>
+    </Border>
+</UserControl>

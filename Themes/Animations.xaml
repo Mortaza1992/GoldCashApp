@@ -1,0 +1,37 @@
+﻿<!--
+    الملف الانميشنز المشتركة
+    الدور تعريف دوال التسارع المشتركة وانميشن شريط الانشغال
+    دوال التسارع المختارة ناعمة وتنتهي ببطء ليبدو الحركة طبيعية
+      EaseOutQuint للدخول لانها سريعة في البداية وتهدأ بنعومة
+      EaseInCubic للخروج لانها تبدأ ببطء وتنتهي بسرعة
+    شريط الانشغال يحرك نبضة ضوئية على خط رفيع
+    وتتحكم بتشغيله النافذة الرئيسية عند تغير حالة مؤشر الانشغال
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- =============================( دوال التسارع )============================= -->
+
+    <QuinticEase x:Key="EaseOutQuint" EasingMode="EaseOut"/>
+    <CubicEase x:Key="EaseOutCubic" EasingMode="EaseOut"/>
+    <CubicEase x:Key="EaseInCubic" EasingMode="EaseIn"/>
+    <CubicEase x:Key="EaseInOutCubic" EasingMode="EaseInOut"/>
+
+    <!-- =============================( شريط الانشغال )============================= -->
+
+    <Storyboard x:Key="sbBusyBar" RepeatBehavior="Forever">
+        <DoubleAnimation Storyboard.TargetName="gsBusyA" Storyboard.TargetProperty="Offset"
+                         From="-0.45" To="1.0" Duration="0:0:1.25">
+            <DoubleAnimation.EasingFunction><SineEase EasingMode="EaseInOut"/></DoubleAnimation.EasingFunction>
+        </DoubleAnimation>
+        <DoubleAnimation Storyboard.TargetName="gsBusyB" Storyboard.TargetProperty="Offset"
+                         From="-0.2" To="1.25" Duration="0:0:1.25">
+            <DoubleAnimation.EasingFunction><SineEase EasingMode="EaseInOut"/></DoubleAnimation.EasingFunction>
+        </DoubleAnimation>
+        <DoubleAnimation Storyboard.TargetName="gsBusyC" Storyboard.TargetProperty="Offset"
+                         From="0.05" To="1.5" Duration="0:0:1.25">
+            <DoubleAnimation.EasingFunction><SineEase EasingMode="EaseInOut"/></DoubleAnimation.EasingFunction>
+        </DoubleAnimation>
+    </Storyboard>
+
+</ResourceDictionary>

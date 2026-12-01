@@ -1,0 +1,144 @@
+﻿<!--
+    الملف ستايلات البطاقات والظلال
+    الدور بطاقة عادية وبطاقة تتفاعل مع الفأرة وبطاقة النوافذ المنبثقة
+    فلسفة الظلال والتوهج
+      كل بطاقة تحتوي عنصر الارتفاع
+      ccElevation
+      وهو يرسم الظل والتوهج بطبقات شفافة متراكبة تحل رياضيا لتطابق منحنى غاوسيا
+      فيظهر الظل ناعما بلا حزوز مهما كان حجمه
+      واعدادات الظل والتوهج كلها تأتي من لوحة الثيم وتتغير لحظيا
+    لماذا لا نستخدم تأثير تمويه الظل الجاهز
+      لان هذا التأثير يعاد حسابه على المعالج الرسومي عند كل تمرير او تحريك فأرة
+      فوق او بجانب العنصر وكان يسبب ثقلا واضحا في الواجهة
+      اما الطبقات الشفافة فهي اشكال بسيطة ترسم مرة واحدة ولا تعاد حسابيا
+    البطاقة التفاعلية ترفع درجة الارتفاع عند التمرير بتحريك الخاصية
+    Lift
+    الحدود تدرج لوني من فاتح في الاعلى الى اغمق في الاسفل
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:cc="clr-namespace:GoldCashApp.CustomControls">
+
+    <!-- =============================( البطاقة العادية )============================= -->
+
+    <ControlTemplate x:Key="tplCard" TargetType="ContentControl">
+        <Grid>
+            <cc:ccElevation Kind="Card" CornerRadius="16"/>
+            <Border CornerRadius="16" Background="{DynamicResource BrCardSolid}" IsHitTestVisible="False"/>
+            <Border CornerRadius="16" Background="{DynamicResource BrCard}" SnapsToDevicePixels="True"
+                    BorderBrush="{DynamicResource BrCardBorder}" BorderThickness="1"
+                    Padding="{TemplateBinding Padding}">
+                <ContentPresenter/>
+            </Border>
+        </Grid>
+    </ControlTemplate>
+
+    <Style x:Key="sCard" TargetType="ContentControl">
+        <Setter Property="OverridesDefaultStyle" Value="True"/>
+        <Setter Property="IsTabStop" Value="False"/>
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="Padding" Value="22"/>
+        <Setter Property="Template" Value="{StaticResource tplCard}"/>
+    </Style>
+
+    <!-- =============================( البطاقة التفاعلية )============================= -->
+
+    <ControlTemplate x:Key="tplCardInteractive" TargetType="ContentControl">
+        <Grid x:Name="root" RenderTransformOrigin="0.5,0.5">
+            <Grid.RenderTransform>
+                <TranslateTransform x:Name="lift" Y="0"/>
+            </Grid.RenderTransform>
+
+            <cc:ccElevation x:Name="elev" Kind="Card" CornerRadius="16"/>
+            <Border CornerRadius="16" Background="{DynamicResource BrCardSolid}" IsHitTestVisible="False"/>
+            <Border CornerRadius="16" Background="{DynamicResource BrCard}" SnapsToDevicePixels="True"
+                    BorderBrush="{DynamicResource BrCardBorder}" BorderThickness="1"
+                    Padding="{TemplateBinding Padding}">
+                <ContentPresenter/>
+            </Border>
+        </Grid>
+
+        <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Trigger.EnterActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="elev" Storyboard.TargetProperty="Lift" To="1" Duration="0:0:0.22"/>
+                            <DoubleAnimation Storyboard.TargetName="lift" Storyboard.TargetProperty="Y" To="-4" Duration="0:0:0.26">
+                                <DoubleAnimation.EasingFunction><QuinticEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction>
+                            </DoubleAnimation>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </Trigger.EnterActions>
+                <Trigger.ExitActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="elev" Storyboard.TargetProperty="Lift" To="0" Duration="0:0:0.26"/>
+                            <DoubleAnimation Storyboard.TargetName="lift" Storyboard.TargetProperty="Y" To="0" Duration="0:0:0.28">
+                                <DoubleAnimation.EasingFunction><QuinticEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction>
+                            </DoubleAnimation>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </Trigger.ExitActions>
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <Style x:Key="sCardInteractive" TargetType="ContentControl" BasedOn="{StaticResource sCard}">
+        <Setter Property="Template" Value="{StaticResource tplCardInteractive}"/>
+    </Style>
+
+    <!-- =============================( بطاقة النوافذ المنبثقة )============================= -->
+
+    <ControlTemplate x:Key="tplDialogCard" TargetType="ContentControl">
+        <Grid>
+            <cc:ccElevation Kind="Dialog" CornerRadius="22"/>
+            <Border CornerRadius="22" Background="{DynamicResource BrCardSolid}" IsHitTestVisible="False"/>
+            <Border CornerRadius="22" Background="{DynamicResource BrCard}" SnapsToDevicePixels="True"
+                    BorderBrush="{DynamicResource BrCardBorder}" BorderThickness="1"
+                    Padding="{TemplateBinding Padding}">
+                <ContentPresenter/>
+            </Border>
+        </Grid>
+    </ControlTemplate>
+
+    <Style x:Key="sDialogCard" TargetType="ContentControl">
+        <Setter Property="OverridesDefaultStyle" Value="True"/>
+        <Setter Property="IsTabStop" Value="False"/>
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="Template" Value="{StaticResource tplDialogCard}"/>
+    </Style>
+
+    <!-- =============================( شريط عنوان البطاقة )============================= -->
+
+    <Style x:Key="sCardHeader" TargetType="Border">
+        <Setter Property="Background" Value="{DynamicResource BrToolbar}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource BrDivider}"/>
+        <Setter Property="BorderThickness" Value="0,0,0,1"/>
+        <Setter Property="CornerRadius" Value="22,22,0,0"/>
+        <Setter Property="Padding" Value="26,20"/>
+    </Style>
+
+    <!-- =============================( مربع الايقونة الملون )============================= -->
+
+    <Style x:Key="sIconTile" TargetType="Border">
+        <Setter Property="Width" Value="46"/>
+        <Setter Property="Height" Value="46"/>
+        <Setter Property="CornerRadius" Value="13"/>
+        <Setter Property="Background" Value="{DynamicResource BrAccent}"/>
+    </Style>
+
+    <Style x:Key="sIconTileGold" TargetType="Border" BasedOn="{StaticResource sIconTile}">
+        <Setter Property="Background" Value="{DynamicResource BrGold}"/>
+    </Style>
+
+    <Style x:Key="sIconTileSuccess" TargetType="Border" BasedOn="{StaticResource sIconTile}">
+        <Setter Property="Background" Value="{DynamicResource BrSuccess}"/>
+    </Style>
+
+    <Style x:Key="sIconTileDanger" TargetType="Border" BasedOn="{StaticResource sIconTile}">
+        <Setter Property="Background" Value="{DynamicResource BrDanger}"/>
+    </Style>
+
+</ResourceDictionary>

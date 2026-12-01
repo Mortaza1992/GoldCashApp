@@ -1,0 +1,150 @@
+﻿<!--
+    الملف قاموس الوان الوضع الفاتح
+    الدور تعريف كل الالوان والتدرجات اللونية الخاصة بالوضع الفاتح
+    ملاحظات التصميم
+      الخلفيات تدرج عمودي رقيق بين درجتين متقاربتين لاعطاء عمق دون ازعاج
+      البطاقات بيضاء مع اطار متدرج اخف في الاسفل
+      الازرار تدرج قطري من درجة فاتحة الى درجة اغمق
+      الذهب تدرج معدني من اربع نقاط ليعطي لمعان الذهب
+      لون الظل المرجعي كحلي في الفاتح واسود في الداكن ويرسم الظل عنصر الارتفاع حسب لوحة الثيم
+    يجب ان تتطابق مفاتيح هذا الملف مع ملف الوضع الداكن حرفيا
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+    <!-- =============================( الالوان المفردة )============================= -->
+
+    <Color x:Key="ClrBackground">#F3F5FA</Color>
+    <Color x:Key="ClrShadow">#1B2559</Color>
+    <Color x:Key="ClrAccent">#3F62F0</Color>
+    <Color x:Key="ClrSuccess">#14A36C</Color>
+    <Color x:Key="ClrDanger">#D6304B</Color>
+    <Color x:Key="ClrGold">#C9992B</Color>
+
+    <!-- =============================( الخلفيات )============================= -->
+
+    <LinearGradientBrush x:Key="BrBackground" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#F8F9FD" Offset="0"/>
+        <GradientStop Color="#EEF1F8" Offset="1"/>
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="BrSurface" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#FFFFFF" Offset="0"/>
+        <GradientStop Color="#FAFBFE" Offset="1"/>
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="BrCard" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#FFFFFF" Offset="0"/>
+        <GradientStop Color="#FBFCFE" Offset="1"/>
+    </LinearGradientBrush>
+
+    <SolidColorBrush x:Key="BrCardSolid" Color="#FFFFFF"/>
+
+    <LinearGradientBrush x:Key="BrCardBorder" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#E8EBF4" Offset="0"/>
+        <GradientStop Color="#DCE1EE" Offset="1"/>
+    </LinearGradientBrush>
+
+    <SolidColorBrush x:Key="BrToolbar" Color="#F7F9FD"/>
+    <SolidColorBrush x:Key="BrMuted" Color="#EEF2FF"/>
+
+    <!-- طبقة تعتيم النوافذ المنبثقة بتدرج دائري يعطي اثر التظليل على الاطراف -->
+    <RadialGradientBrush x:Key="BrOverlay" Center="0.5,0.45" RadiusX="0.85" RadiusY="0.85" GradientOrigin="0.5,0.45">
+        <GradientStop Color="#990F1738" Offset="0"/>
+        <GradientStop Color="#C70A1024" Offset="1"/>
+    </RadialGradientBrush>
+
+    <!-- =============================( الحدود والفواصل )============================= -->
+
+    <SolidColorBrush x:Key="BrBorder" Color="#E3E7F1"/>
+    <SolidColorBrush x:Key="BrBorderStrong" Color="#C9D0E2"/>
+    <SolidColorBrush x:Key="BrDivider" Color="#ECEFF6"/>
+
+    <!-- =============================( النصوص )============================= -->
+
+    <SolidColorBrush x:Key="BrForeground" Color="#121A33"/>
+    <SolidColorBrush x:Key="BrForegroundSoft" Color="#56617F"/>
+    <SolidColorBrush x:Key="BrForegroundFaint" Color="#8B94AD"/>
+    <SolidColorBrush x:Key="BrOnAccent" Color="#FFFFFF"/>
+
+    <!-- =============================( اللون الاساسي )============================= -->
+
+    <LinearGradientBrush x:Key="BrAccent" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#5E86FF" Offset="0"/>
+        <GradientStop Color="#3553E8" Offset="1"/>
+    </LinearGradientBrush>
+
+    <SolidColorBrush x:Key="BrAccentSolid" Color="#3F62F0"/>
+    <SolidColorBrush x:Key="BrAccentSoft" Color="#ECF0FF"/>
+    <SolidColorBrush x:Key="BrAccentRing" Color="#383F62F0"/>
+
+    <!-- =============================( النجاح )============================= -->
+
+    <LinearGradientBrush x:Key="BrSuccess" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#2FD093" Offset="0"/>
+        <GradientStop Color="#11976A" Offset="1"/>
+    </LinearGradientBrush>
+
+    <SolidColorBrush x:Key="BrSuccessSolid" Color="#14A36C"/>
+    <SolidColorBrush x:Key="BrSuccessSoft" Color="#E4F8EE"/>
+
+    <!-- =============================( الخطر )============================= -->
+
+    <LinearGradientBrush x:Key="BrDanger" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#F76A82" Offset="0"/>
+        <GradientStop Color="#D02746" Offset="1"/>
+    </LinearGradientBrush>
+
+    <SolidColorBrush x:Key="BrDangerSolid" Color="#D6304B"/>
+    <SolidColorBrush x:Key="BrDangerSoft" Color="#FDECEF"/>
+
+    <!-- =============================( التحذير )============================= -->
+
+    <SolidColorBrush x:Key="BrWarningSolid" Color="#D98E12"/>
+    <SolidColorBrush x:Key="BrWarningSoft" Color="#FFF4DB"/>
+
+    <!-- =============================( الذهب )============================= -->
+
+    <LinearGradientBrush x:Key="BrGold" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#F7E19A" Offset="0"/>
+        <GradientStop Color="#E4BA40" Offset="0.45"/>
+        <GradientStop Color="#C6952B" Offset="0.78"/>
+        <GradientStop Color="#A97B1E" Offset="1"/>
+    </LinearGradientBrush>
+
+    <SolidColorBrush x:Key="BrGoldSolid" Color="#C9992B"/>
+    <SolidColorBrush x:Key="BrGoldSoft" Color="#FBF3DC"/>
+    <SolidColorBrush x:Key="BrGoldText" Color="#4F3705"/>
+
+    <!-- شعار التطبيق تدرج ذهبي مع لمعة -->
+    <LinearGradientBrush x:Key="BrBrand" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#FBE9A8" Offset="0"/>
+        <GradientStop Color="#E7BE45" Offset="0.5"/>
+        <GradientStop Color="#B98A22" Offset="1"/>
+    </LinearGradientBrush>
+
+    <!-- =============================( حقول الادخال )============================= -->
+
+    <SolidColorBrush x:Key="BrInput" Color="#F6F8FC"/>
+    <SolidColorBrush x:Key="BrInputHover" Color="#F0F3FA"/>
+    <SolidColorBrush x:Key="BrInputFocus" Color="#FFFFFF"/>
+
+    <!-- =============================( الجداول )============================= -->
+
+    <SolidColorBrush x:Key="BrRowAlt" Color="#FAFBFE"/>
+    <SolidColorBrush x:Key="BrRowHover" Color="#F1F4FF"/>
+    <SolidColorBrush x:Key="BrRowSelected" Color="#E7EDFF"/>
+
+    <LinearGradientBrush x:Key="BrHeaderRow" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#F7F9FD" Offset="0"/>
+        <GradientStop Color="#F0F3FA" Offset="1"/>
+    </LinearGradientBrush>
+
+    <!-- =============================( الاشعارات وشريط التمرير )============================= -->
+
+    <SolidColorBrush x:Key="BrToastBg" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="BrScrollThumb" Color="#C5CBDD"/>
+    <SolidColorBrush x:Key="BrScrollThumbHover" Color="#A6AEC7"/>
+
+</ResourceDictionary>
