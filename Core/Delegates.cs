@@ -23,4 +23,5 @@ namespace GoldCashApp.Core
     public delegate void CloseRequestedHandler(object sender, EventArgs e);
 
     #endregion
+
 }
